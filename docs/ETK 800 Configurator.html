@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your ETK 800-Series</title>
+<link rel="stylesheet" href="_ds/etk-design-system-ae95b3a5-7f53-437a-af63-65ccf182192f/styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+    "three/addons/controls/OrbitControls.js": "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js",
+    "three/addons/loaders/GLTFLoader.js": "https://unpkg.com/three@0.184.0/examples/jsm/loaders/GLTFLoader.js",
+    "three/addons/libs/meshopt_decoder.module.js": "https://unpkg.com/three@0.184.0/examples/jsm/libs/meshopt_decoder.module.js",
+    "three/addons/environments/RoomEnvironment.js": "https://unpkg.com/three@0.184.0/examples/jsm/environments/RoomEnvironment.js",
+    "three/addons/utils/BufferGeometryUtils.js": "https://unpkg.com/three@0.184.0/examples/jsm/utils/BufferGeometryUtils.js"
+  },
+  "integrity": {
+    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
+    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT",
+    "https://unpkg.com/three@0.184.0/examples/jsm/controls/OrbitControls.js": "sha384-4rziNxOBZKQ69i+w+f89KJ55TCYquwchVbByQwmaOeIOXdOU2PLDn3kOfXHwIJC9"
+  }
+}
+</script>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="mark">
+      <img src="assets/logo/etk-roundel-black-alpha.png" alt="ETK">
+      <div>
+        <div class="title">ETK 800-Series — build your car</div>
+        <div class="sub">Configuration 2026 · figures to WLTP</div>
+      </div>
+    </div>
+    <div class="right">
+      <nav class="models" aria-label="Model">
+        <a href="ETK 1300 Configurator.html" class="mbtn">1300</a>
+        <a href="ETK 800 Configurator.html" class="mbtn" aria-current="page">800</a>
+        <a href="ETK 900 Configurator.html" class="mbtn">900</a>
+        <a href="ETK K-Series Configurator.html" class="mbtn">K-Series</a>
+        <a href="ETK S Configurator.html" class="mbtn">S-Series</a>
+      </nav>
+      <a href="ETK.dc.html" class="vbtn" style="display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap;">Back to etk.de</a>
+    </div>
+    <div class="stripe"></div>
+  </header>
+
+  <div class="body">
+    <div class="stage">
+      <canvas id="canvas"></canvas>
+      <div class="loader" id="loader">
+        <div class="eyebrow">Loading the 800-Series</div>
+        <div class="bar"><i id="bar"></i></div>
+      </div>
+      <div class="views">
+        <button class="vbtn" data-view="three-quarter" aria-pressed="true">Front ¾</button>
+        <button class="vbtn" data-view="side">Side</button>
+        <button class="vbtn" data-view="rear">Rear ¾</button>
+        <button class="vbtn" data-view="wheel">Wheel</button>
+        <button class="vbtn" data-view="interior">Interior</button>
+        <button class="vbtn" id="spin">Turntable</button>
+      </div>
+      <div class="hint">
+        <div class="eyebrow" id="viewname">Front ¾</div>
+        <div id="hint2" style="margin-top:4px;font-size:12px;color:var(--text-muted);">Drag to orbit · scroll to zoom</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="head">
+        <div class="eyebrow">Your configuration</div>
+        <h1 id="cfgname">846 340</h1>
+        <div class="spec" id="cfgspec">3,0 l I6 · 340 PS · rear-wheel drive</div>
+      </div>
+
+      <div class="scroll">
+        <section class="grp" data-group="trim" data-kind="one">
+          <div class="lab"><div class="eyebrow">Model and trim</div><div class="val" data-out></div></div>
+          <div class="rows">
+            <div style="padding:14px 0 6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:var(--text-muted);">844 · 854</div>
+            <button class="row" data-value="150" data-price="38900" data-label="150" data-spec="2,0 l I4 · 155 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">150</span><span class="d">2,0 l I4 · 155 PS · 242 N·m · 210 km/h · 6-speed manual</span></span><span class="pr">38 900 EUR</span>
+            </button>
+            <button class="row" data-value="190" data-price="42400" data-label="190" data-spec="2,0 l I4 · 196 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">190</span><span class="d">2,0 l I4 · 196 PS · 283 N·m · 230 km/h · 6-speed manual</span></span><span class="pr">42 400 EUR</span>
+            </button>
+            <button class="row" data-value="250" data-price="47900" data-label="250" data-spec="2,0 l I4 · 255 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">250</span><span class="d">2,0 l I4 · 255 PS · 362 N·m · 250 km/h · 6-speed manual</span></span><span class="pr">47 900 EUR</span>
+            </button>
+            <div style="padding:14px 0 6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:var(--text-muted);">846 · 856</div>
+            <button class="row" data-value="340" data-price="62400" data-label="340" data-spec="3,0 l I6 · 305 / 367 PS" aria-pressed="true">
+              <span class="box">✓</span><span class="t"><span class="n">340</span><span class="d">3,0 l I6 · 305 / 367 PS · 407 / 464 N·m · 250 / 290 km/h · 8-speed automatic</span></span><span class="pr">62 400 EUR</span>
+            </button>
+            <div style="padding:14px 0 6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:var(--text-muted);">844 · 854</div>
+            <button class="row" data-value="150d" data-price="41200" data-label="150d" data-spec="2,0 l I4 diesel · 153 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">150d</span><span class="d">2,0 l I4 diesel · 153 PS · 322 N·m · 210 km/h · 6-speed manual</span></span><span class="pr">41 200 EUR</span>
+            </button>
+            <button class="row" data-value="190d" data-price="44800" data-label="190d" data-spec="2,0 l I4 diesel · 193 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">190d</span><span class="d">2,0 l I4 diesel · 193 PS · 405 N·m · 230 km/h · 6-speed manual</span></span><span class="pr">44 800 EUR</span>
+            </button>
+            <div style="padding:14px 0 6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:var(--text-muted);">846 · 856</div>
+            <button class="row" data-value="310d" data-price="59800" data-label="310d" data-spec="3,0 l I6 diesel · 265 / 313 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">310d</span><span class="d">3,0 l I6 diesel · 265 / 313 PS · 569 / 619 N·m · 250 km/h · 8-speed automatic</span></span><span class="pr">59 800 EUR</span>
+            </button>
+            <div style="padding:14px 0 6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:var(--text-muted);">800 XC</div>
+            <button class="row" data-value="xc300" data-price="61800" data-label="XC 300" data-spec="3,0 l I6 · 316 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">XC 300</span><span class="d">3,0 l I6 · 316 PS · 412 N·m · 250 km/h · 8-speed automatic</span></span><span class="pr">61 800 EUR</span>
+            </button>
+            <button class="row" data-value="xc260d" data-price="59400" data-label="XC 260d" data-spec="3,0 l I6 diesel · 269 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">XC 260d</span><span class="d">3,0 l I6 diesel · 269 PS · 569 N·m · 250 km/h · 8-speed automatic</span></span><span class="pr">59 400 EUR</span>
+            </button>
+            <div style="padding:14px 0 6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:var(--text-muted);">800 ttSport</div>
+            <button class="row" data-value="ttsport" data-price="89500" data-label="ttSport" data-spec="3,0 l I6 · 466 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">ttSport</span><span class="d">3,0 l I6 · 466 PS · 567 N·m · 250 km/h · 300 optional · 7-speed ttSport automatic</span></span><span class="pr">89 500 EUR</span>
+            </button>
+            <button class="row" data-value="ttsportplus" data-price="108900" data-label="ttSport+" data-spec="4,4 l V8 · 475 / 556 / 604 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">ttSport+</span><span class="d">4,4 l V8 · 475 / 556 / 604 PS · 452 / 682 / 708 N·m · 250 km/h · 330 optional · 7-speed ttSport automatic</span></span><span class="pr">108 900 EUR</span>
+            </button>
+            <div style="padding:14px 0 6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;color:var(--text-muted);">800 Specials</div>
+            <button class="row" data-value="heritage" data-price="124000" data-label="Heritage" data-spec="4,4 l V8 · 556 / 604 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">Heritage</span><span class="d">4,4 l V8 · 556 / 604 PS · 682 / 708 N·m · 330 km/h · 8-speed automatic</span></span><span class="pr">124 000 EUR</span>
+            </button>
+            <button class="row" data-value="rennspecht" data-price="136500" data-label="Rennspecht" data-spec="4,4 l V8 · 510 / 632 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">Rennspecht</span><span class="d">4,4 l V8 · 510 / 632 PS · 459 / 787 N·m · 330 km/h · 8-speed automatic</span></span><span class="pr">136 500 EUR</span>
+            </button>
+            <button class="row" data-value="knallhart" data-price="158000" data-label="Knallhart" data-spec="3,0 l I6 · 710 PS" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">Knallhart</span><span class="d">3,0 l I6 · 710 PS · 790 N·m · 375 km/h · 7-speed ttSport automatic</span></span><span class="pr">158 000 EUR</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="body" data-kind="one">
+          <div class="lab"><div class="eyebrow">Body</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="sedan" data-price="0" data-label="Saloon" aria-pressed="true">Saloon<span class="p">Included</span></button>
+            <button class="opt" data-value="touring" data-price="2800" data-label="Touring" aria-pressed="false">Touring<span class="p">+ 2 800 EUR</span></button>
+          </div>
+        </section>
+
+<section class="grp" data-group="drive" data-kind="one">
+          <div class="lab"><div class="eyebrow">Drive</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="rwd" data-price="0" data-label="Rear-wheel drive" aria-pressed="true">Rear-wheel drive<span class="p">Included</span></button>
+            <button class="opt" data-value="awd" data-price="2800" data-label="xMatic all-wheel drive" aria-pressed="false">xMatic<span class="p">+ 2 800 EUR</span></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="transmission" data-kind="one">
+          <div class="lab"><div class="eyebrow">Transmission</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="auto" data-price="0" data-label="8-speed automatic" aria-pressed="true">8-speed automatic<span class="p">Included</span></button>
+            <button class="opt" data-value="manual" data-price="0" data-label="6-speed manual" aria-pressed="false">6-speed manual<span class="p">Included</span></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="line" data-kind="one">
+          <div class="lab"><div class="eyebrow">Exterior line</div><div class="val" data-out></div></div>
+          <div class="rows">
+            <button class="row" data-value="standard" data-price="0" data-label="Standard" aria-pressed="true">
+              <span class="box">✓</span><span class="t"><span class="n">Standard</span><span class="d">Body-colour bumpers, single-blade diffuser</span></span><span class="pr">Included</span>
+            </button>
+            <button class="row" data-value="dynamic" data-price="2400" data-label="Dynamic" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">Dynamic</span><span class="d">Sport bumpers front and rear, twin-blade diffuser</span></span><span class="pr">+ 2 400 EUR</span>
+            </button>
+            <button class="row" data-value="xc" data-price="3900" data-label="XC" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">XC</span><span class="d">Black wheel-arch and sill cladding, xMatic as standard</span></span><span class="pr">+ 3 900 EUR</span>
+            </button>
+            <button class="row" data-value="ttsport" data-price="9800" data-label="ttSport wide body" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">ttSport wide body</span><span class="d">Wider wings and rear quarters, brake ducts, side skirts, +60 mm track</span></span><span class="pr">+ 9 800 EUR</span>
+            </button>
+          </div>
+        </section>
+
+<section class="grp" data-group="paint" data-kind="one">
+          <div class="lab"><div class="eyebrow">Exterior paint</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="sw" data-value="white" data-price="0" data-label="White" data-color="#eceef0" data-finish="solid" style="background:#eceef0" aria-pressed="false"></button>
+            <button class="sw" data-value="black" data-price="0" data-label="Black" data-color="#15171a" data-finish="solid" style="background:#15171a" aria-pressed="false"></button>
+            <button class="sw" data-value="red" data-price="900" data-label="Red" data-color="#a3192a" data-finish="solid" style="background:#a3192a" aria-pressed="false"></button>
+            <button class="sw" data-value="orange" data-price="900" data-label="Orange" data-color="#d2601a" data-finish="solid" style="background:#d2601a" aria-pressed="false"></button>
+            <button class="sw" data-value="green" data-price="900" data-label="Green" data-color="#2f5d3a" data-finish="solid" style="background:#2f5d3a" aria-pressed="false"></button>
+            <button class="sw" data-value="blue" data-price="900" data-label="Blue" data-color="#17407a" data-finish="solid" style="background:#17407a" aria-pressed="false"></button>
+            <button class="sw" data-value="gray" data-price="1100" data-label="Gray metallic" data-color="#7a8085" data-finish="metallic" style="background:#7a8085" aria-pressed="false"></button>
+            <button class="sw" data-value="obsidian" data-price="0" data-label="Obsidian Grey metallic" data-color="#3c4045" data-finish="metallic" style="background:#3c4045" aria-pressed="true"></button>
+            <button class="sw" data-value="scarlet" data-price="1300" data-label="Scarlet Red metallic" data-color="#c8102e" data-finish="metallic" style="background:#c8102e" aria-pressed="false"></button>
+            <button class="sw" data-value="crimson" data-price="1300" data-label="Crimson Red metallic" data-color="#7e1220" data-finish="metallic" style="background:#7e1220" aria-pressed="false"></button>
+            <button class="sw" data-value="sunset" data-price="1600" data-label="Sunset mica" data-color="#c0752e" data-finish="mica" style="background:#c0752e" aria-pressed="false"></button>
+            <button class="sw" data-value="technetium" data-price="1600" data-label="Technetium metallic" data-color="#8d9195" data-finish="metallic" style="background:#8d9195" aria-pressed="false"></button>
+            <button class="sw" data-value="mineral" data-price="1300" data-label="Mineral Green metallic" data-color="#46574a" data-finish="metallic" style="background:#46574a" aria-pressed="false"></button>
+            <button class="sw" data-value="diamond" data-price="1900" data-label="Black Diamond metallic" data-color="#121416" data-finish="metallic" style="background:#121416" aria-pressed="false"></button>
+            <button class="sw" data-value="metgreen" data-price="0" data-label="Metallic Green metallic" data-color="#2f4a3a" data-finish="metallic" style="background:#2f4a3a" aria-pressed="false"></button>
+            <button class="sw" data-value="trance" data-price="2400" data-label="Trance Violet metallic" data-color="#6e2c8f" data-finish="metallic" style="background:#6e2c8f" aria-pressed="false"></button>
+            <button class="sw" data-value="magnetic" data-price="2400" data-label="Magnetic Red metallic" data-color="#b3122a" data-finish="metallic" style="background:#b3122a" aria-pressed="false"></button>
+            <button class="sw" data-value="bermude" data-price="2400" data-label="Bermude Blue metallic" data-color="#0b5a9c" data-finish="metallic" style="background:#0b5a9c" aria-pressed="false"></button>
+          </div>
+        </section>
+
+<section class="grp" data-group="wheel" data-kind="one">
+          <div class="lab"><div class="eyebrow">Wheels</div><div class="val" data-out></div></div>
+          <div class="rows">
+            <button class="row" data-value="w18" data-price="-900" data-label="18″ ETK 01a" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">18″ ETK 01a</span><span class="d">18 × 9 J · 245/50 R18</span></span><span class="pr">− 900 EUR</span>
+            </button>
+            <button class="row" data-value="w19" data-price="1400" data-label="19″ ETK 01a" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">19″ ETK 01a</span><span class="d">19 × 9 J · 245/45 R19</span></span><span class="pr">+ 1 400 EUR</span>
+            </button>
+            <button class="row" data-value="w19a" data-price="0" data-label="19″ ETK 03a" aria-pressed="true">
+              <span class="box">✓</span><span class="t"><span class="n">19″ ETK 03a</span><span class="d">19 × 9 J · 245/45 R19 sport</span></span><span class="pr">Included</span>
+            </button>
+            <button class="row" data-value="w19b" data-price="2600" data-label="19″ ETK 04" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">19″ ETK 04</span><span class="d">19 × 9 J · 245/45 R19 sport</span></span><span class="pr">+ 2 600 EUR</span>
+            </button>
+            <button class="row" data-value="w19c" data-price="2900" data-label="19″ ETK 08b" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">19″ ETK 08b</span><span class="d">19 × 9 J · 265/45 R19</span></span><span class="pr">+ 2 900 EUR</span>
+            </button>
+            <button class="row" data-value="w19s" data-price="3900" data-label="19″ ttSport staggered" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">19″ ttSport staggered</span><span class="d">19 × 9 J front, 19 × 11 J rear · handed</span></span><span class="pr">+ 3 900 EUR</span>
+            </button>
+          </div>
+        </section>
+
+<section class="grp" data-group="wheelFinish" data-kind="one">
+          <div class="lab"><div class="eyebrow">Wheel finish</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="sw" data-value="silver" data-price="0" data-label="Silver" data-color="#c3c7cb" style="background:#c3c7cb" aria-pressed="true"></button>
+            <button class="sw" data-value="anthracite" data-price="400" data-label="Anthracite" data-color="#41464b" style="background:#41464b" aria-pressed="false"></button>
+            <button class="sw" data-value="black" data-price="400" data-label="Gloss black" data-color="#15181b" style="background:#15181b" aria-pressed="false"></button>
+            <button class="sw" data-value="polished" data-price="900" data-label="Polished" data-color="#e6e9ec" style="background:linear-gradient(135deg,#f4f6f8,#b9bfc5)" aria-pressed="false"></button>
+          </div>
+        </section>
+
+<section class="grp" data-group="caliper" data-kind="one">
+          <div class="lab"><div class="eyebrow">Brake callipers</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="sw" data-value="dark" data-price="0" data-label="Cast grey" data-color="#5a5f64" style="background:#5a5f64" aria-pressed="true"></button>
+            <button class="sw" data-value="blue" data-price="600" data-label="Blue" data-color="#0066b1" style="background:#0066b1" aria-pressed="false"></button>
+            <button class="sw" data-value="red" data-price="600" data-label="Red" data-color="#c8102e" style="background:#c8102e" aria-pressed="false"></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="hood" data-kind="one">
+          <div class="lab"><div class="eyebrow">Bonnet</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="standard" data-price="0" data-label="Standard bonnet" aria-pressed="true">Standard<span class="p">Included</span></button>
+            <button class="opt" data-value="vented" data-price="1400" data-label="Vented bonnet" aria-pressed="false">Vented<span class="p">+ 1 400 EUR</span></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="roof" data-kind="one">
+          <div class="lab"><div class="eyebrow">Roof</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="solid" data-price="0" data-label="Solid roof" aria-pressed="true">Solid<span class="p">Included</span></button>
+            <button class="opt" data-value="sunroof" data-price="1500" data-label="Sunroof" aria-pressed="false">Sunroof<span class="p">+ 1 500 EUR</span></button>
+            <button class="opt" data-value="carbon" data-price="3900" data-label="Carbon roof" aria-pressed="false">Carbon<span class="p">+ 3 900 EUR</span></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="headlights" data-kind="one">
+          <div class="lab"><div class="eyebrow">Headlamps</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="halogen" data-price="0" data-label="Halogen" aria-pressed="true">Halogen<span class="p">Included</span></button>
+            <button class="opt" data-value="xenon" data-price="1300" data-label="Xenon" aria-pressed="false">Xenon<span class="p">+ 1 300 EUR</span></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="taillights" data-kind="one">
+          <div class="lab"><div class="eyebrow">Tail lamps</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="euro" data-price="0" data-label="Amber indicators" aria-pressed="true">Amber<span class="p">Included</span></button>
+            <button class="opt" data-value="usdm" data-price="0" data-label="Red indicators" aria-pressed="false">Red<span class="p">Included</span></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="exhaust" data-kind="one">
+          <div class="lab"><div class="eyebrow">Exhaust tips</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="a" data-price="0" data-label="Twin round" aria-pressed="true">Twin round<span class="p">Included</span></button>
+            <button class="opt" data-value="b" data-price="500" data-label="Quad" aria-pressed="false">Quad<span class="p">+ 500 EUR</span></button>
+            <button class="opt" data-value="oval" data-price="800" data-label="Oval" aria-pressed="false">Oval<span class="p">+ 800 EUR</span></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="spoiler" data-kind="one">
+          <div class="lab"><div class="eyebrow">Boot lid</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="none" data-price="0" data-label="Plain boot lid" aria-pressed="true">Plain<span class="p">Included</span></button>
+            <button class="opt" data-value="lip" data-price="450" data-label="Lip spoiler" aria-pressed="false">Lip<span class="p">+ 450 EUR</span></button>
+            <button class="opt" data-value="lipcf" data-price="1100" data-label="Carbon lip spoiler" aria-pressed="false">Carbon lip<span class="p">+ 1 100 EUR</span></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="exterior" data-kind="many">
+          <div class="lab"><div class="eyebrow">Exterior options</div><div class="val" data-out></div></div>
+          <div class="rows">
+            <button class="row" data-value="foglights" data-price="500" data-label="Fog lamps" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">Fog lamps</span><span class="d">In the lower bumper corners</span></span><span class="pr">+ 500 EUR</span>
+            </button>
+          </div>
+        </section>
+
+<section class="grp" data-group="interior" data-kind="one">
+          <div class="lab"><div class="eyebrow">Interior colour</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="sw" data-value="white" data-price="0" data-label="White" data-color="#d8dadc" data-secondary="#9a9ea2" style="background:#d8dadc" aria-pressed="true"></button>
+            <button class="sw" data-value="beige" data-price="0" data-label="Beige" data-color="#b8a98e" data-secondary="#6d6455" style="background:#b8a98e" aria-pressed="false"></button>
+            <button class="sw" data-value="brown" data-price="0" data-label="Brown" data-color="#5a3b2a" data-secondary="#3a2620" style="background:#5a3b2a" aria-pressed="false"></button>
+            <button class="sw" data-value="black" data-price="0" data-label="Black" data-color="#23262a" data-secondary="#15171a" style="background:#23262a" aria-pressed="false"></button>
+            <button class="sw" data-value="tt" data-price="3800" data-label="ttSport" data-color="#161b24" data-secondary="#0b0e14" style="background:#161b24" aria-pressed="false"></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="seats" data-kind="one">
+          <div class="lab"><div class="eyebrow">Front seats</div><div class="val" data-out></div></div>
+          <div class="opts">
+            <button class="opt" data-value="standard" data-price="0" data-label="Comfort seats" aria-pressed="true">Comfort<span class="p">Included</span></button>
+            <button class="opt" data-value="sport" data-price="2400" data-label="ttSport seats" aria-pressed="false">ttSport seats<span class="p">+ 2 400 EUR</span></button>
+          </div>
+        </section>
+
+        <section class="grp" data-group="cabinOpts" data-kind="many">
+          <div class="lab"><div class="eyebrow">Cabin options</div><div class="val" data-out></div></div>
+          <div class="rows">
+            <button class="row" data-value="rollcage" data-price="4800" data-label="Bolted roll cage" aria-pressed="false">
+              <span class="box">✓</span><span class="t"><span class="n">Bolted roll cage</span><span class="d">Six-point, behind the front seats</span></span><span class="pr">+ 4 800 EUR</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="grp">
+          <div class="eyebrow">Summary</div>
+          <div id="summary" style="margin-top:12px;"></div>
+        </section>
+      </div>
+
+      <div class="foot">
+        <div class="tot"><span>Total</span><span id="total">64 900 EUR</span></div>
+        <div class="mo" id="monthly">or 1 059 EUR per month over 48 months</div>
+        <div class="acts">
+          <button class="btn">Send to a partner</button>
+          <button class="btn sec" id="reset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="etk800-configurator.js"></script>
+</body>
+</html>
